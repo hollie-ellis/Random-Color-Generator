@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel="stylesheet" href="hexGen.css">
+        <title>Color Generator</title>
+        <script>
+            function hexCalc() {
+                let dec = 16772216;
+                let randomDec = Math.floor(Math.random() * dec);
+                let hex = "#" + randomDec.toString(16).toUpperCase();
+                return hex;
+            } //calculate decimal to hexadecimal 
+
+            function displayHexCode() {
+                let hexCode = document.getElementById("hexName");
+                hexCode.textContent = hexCalc();
+            } //shows hex code as text
+
+            function colorDisplay() {
+                document.getElementById("colorBox");
+                let randomColor = hexCalc();
+                colorBox.style.backgroundColor = randomColor;
+            } //changes color box to randomized color
+        </script>
+    </head>
+    <body>
+        <div id="header">
+            <h1>Random Color Generator</h1>
+            <hr>
+        </div>
+        <div id="colorBox">
+        </div>
+        <div>
+            <button onClick="displayHexCode(); colorDisplay()"id="genHex">Generate Hex Code</button>
+            <p id="hexName">Random Color</p>
+        </div>
+    </body>
+</html>
